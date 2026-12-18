@@ -1,0 +1,5 @@
+// expect: SYNTAX_ERROR 3:12
+int main(void) {
+    if (1) int y = 2;
+    return 0;
+}

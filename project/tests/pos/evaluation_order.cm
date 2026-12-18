@@ -1,0 +1,19 @@
+// Operands and arguments are evaluated left to right (CM-EXP-006).
+int first(int x, int y) {
+    return x;
+}
+
+int second(int x, int y) {
+    return y;
+}
+
+int main(void) {
+    int a = 1;
+    int r = a + (a = 5);           // a is read before the assignment happens
+    if (r != 6) return 1;
+    a = 1;
+    if (first(a, a = 9) != 1) return 2;
+    if (a != 9) return 3;
+    if (second(a = 2, a) != 2) return 4;
+    return 0;
+}

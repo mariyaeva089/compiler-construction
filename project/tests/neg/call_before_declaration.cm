@@ -1,0 +1,5 @@
+// expect: NAME_ERROR 3:12
+int main(void) {
+    return later();
+}
+int later(void) { return 0; }

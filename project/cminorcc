@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs the C Minor compiler from wherever this script lives.
+here=$(cd "$(dirname "$0")" && pwd)
+PYTHONPATH="$here" exec python3 -m cminor "$@"

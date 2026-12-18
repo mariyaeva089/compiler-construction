@@ -1,0 +1,6 @@
+// expect: TYPE_ERROR 4:8
+int main(void) {
+    int a = 1;
+    (a + 1) = 2;
+    return 0;
+}

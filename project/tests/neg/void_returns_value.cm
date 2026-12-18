@@ -1,0 +1,3 @@
+// expect: RETURN_ERROR 2:16
+void f(void) { return 1; }
+int main(void) { return 0; }

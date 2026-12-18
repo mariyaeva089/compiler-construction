@@ -1,0 +1,14 @@
+void empty(void) {
+    ;
+}
+
+int main(void) {
+    ;;
+    {}
+    { { } }
+    if (1) ; else ;
+    while (0) ;
+    for (; 0;) ;
+    empty();
+    return 0;
+}

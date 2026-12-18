@@ -1,0 +1,3 @@
+// expect: UNSUPPORTED_FEATURE 2:5
+int counter = 0;
+int main(void) { return 0; }

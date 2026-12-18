@@ -1,0 +1,2 @@
+// expect: TYPE_ERROR 2:5
+int main(int argc) { return 0; }

@@ -1,0 +1,22 @@
+int fib_rec(int n) {
+    if (n < 2) return n;
+    return fib_rec(n - 1) + fib_rec(n - 2);
+}
+
+int fib_loop(int n) {
+    int a = 0;
+    int b = 1;
+    for (int i = 0; i < n; i = i + 1) {
+        int next = a + b;
+        a = b;
+        b = next;
+    }
+    return a;
+}
+
+int main(void) {
+    for (int n = 0; n <= 20; n = n + 1)
+        if (fib_rec(n) != fib_loop(n)) return n + 1;
+    if (fib_loop(30) != 832040) return 100;
+    return 0;
+}

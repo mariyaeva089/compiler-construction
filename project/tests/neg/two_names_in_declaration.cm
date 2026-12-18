@@ -1,0 +1,5 @@
+// expect: SYNTAX_ERROR 3:10
+int main(void) {
+    int a, b;
+    return 0;
+}

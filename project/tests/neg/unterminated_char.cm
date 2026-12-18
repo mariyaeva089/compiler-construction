@@ -1,0 +1,5 @@
+// expect: LEXICAL_ERROR 3:13
+int main(void) {
+    int x = 'a;
+    return 0;
+}

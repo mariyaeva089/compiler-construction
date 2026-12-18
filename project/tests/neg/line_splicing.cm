@@ -1,0 +1,6 @@
+// expect: UNSUPPORTED_LINE_SPLICING 3:17
+int main(void) {
+    int x = 1 + \
+        2;
+    return 0;
+}

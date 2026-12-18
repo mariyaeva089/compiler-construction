@@ -1,0 +1,5 @@
+// expect: UNSUPPORTED_PREPROCESSING_DIRECTIVE 3:5
+int main(void) {
+    #define N 3
+    return 0;
+}

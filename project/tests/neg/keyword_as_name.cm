@@ -1,0 +1,5 @@
+// expect: SYNTAX_ERROR 3:9
+int main(void) {
+    int while = 1;
+    return 0;
+}

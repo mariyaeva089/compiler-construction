@@ -1,0 +1,2 @@
+// expect: RETURN_ERROR 2:35
+int main(void) { if (1) return 0; }

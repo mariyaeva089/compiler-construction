@@ -1,0 +1,6 @@
+// expect: NAME_ERROR 3:5
+int main(void) {
+    x = 1;
+    int x = 2;
+    return x;
+}

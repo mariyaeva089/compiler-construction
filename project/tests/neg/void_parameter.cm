@@ -1,0 +1,3 @@
+// expect: SYNTAX_ERROR 2:7
+int f(void x) { return 0; }
+int main(void) { return 0; }

@@ -1,0 +1,6 @@
+// expect: CALL_ERROR 4:5
+int main(void) {
+    int x = 1;
+    x(2);
+    return 0;
+}

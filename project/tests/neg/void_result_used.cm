@@ -1,0 +1,6 @@
+// expect: TYPE_ERROR 4:13
+void noop(void) { }
+int main(void) {
+    int x = noop();
+    return 0;
+}

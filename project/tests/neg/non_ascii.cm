@@ -1,0 +1,5 @@
+// expect: LEXICAL_ERROR 3:12
+int main(void) {
+    int café = 1;
+    return 0;
+}

@@ -1,0 +1,4 @@
+// expect: NAME_ERROR 3:5
+int f(void) { return 1; }
+int f(void) { return 2; }
+int main(void) { return 0; }

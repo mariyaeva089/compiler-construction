@@ -1,0 +1,5 @@
+// expect: SYNTAX_ERROR 5:1
+// This file has CRLF line endings; the position must still be right.
+int main(void) {
+    return 0
+}

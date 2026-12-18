@@ -1,0 +1,2 @@
+// expect: NAME_ERROR
+int helper(void) { return 0; }

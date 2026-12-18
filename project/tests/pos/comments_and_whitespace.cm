@@ -1,0 +1,13 @@
+/* Lexical corner cases: CRLF line endings, tab, vertical tab, form feed. */
+// #include <stdio.h> inside a comment is fine
+// so is %:define X 1
+int/**/main(void) {
+	int a = 1;	/* tab before and after */
+	int/**/b = 2;
+	int c = a/**/+/**/b; /* a comment over two lines
+	   with # and %: inside it */
+	int _under_score9 = 0;
+	if (c != 3) return 1;   // comment at the end of a line
+	if (_under_score9) return 2;
+	return 0;
+}  // comment at end of file, no newline

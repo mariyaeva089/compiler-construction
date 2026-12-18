@@ -1,0 +1,243 @@
+> ./cminorcc --check tests/neg/array.cm
+tests/neg/array.cm:3:10: error[UNSUPPORTED_FEATURE]: '[' is not supported in C Minor
+tests/neg/array.cm:3:12: error[UNSUPPORTED_FEATURE]: ']' is not supported in C Minor
+exit status 1
+
+> ./cminorcc --check tests/neg/assign_to_expression.cm
+tests/neg/assign_to_expression.cm:4:8: error[TYPE_ERROR]: the left side of '=' must be a variable
+exit status 1
+
+> ./cminorcc --check tests/neg/assign_to_function.cm
+tests/neg/assign_to_function.cm:4:5: error[TYPE_ERROR]: cannot assign to function 'f'
+exit status 1
+
+> ./cminorcc --check tests/neg/bitwise_and.cm
+tests/neg/bitwise_and.cm:3:15: error[UNSUPPORTED_FEATURE]: '&' is not supported in C Minor
+exit status 1
+
+> ./cminorcc --check tests/neg/break_outside_loop.cm
+tests/neg/break_outside_loop.cm:3:5: error[CONTROL_FLOW_ERROR]: 'break' is only allowed inside a loop
+exit status 1
+
+> ./cminorcc --check tests/neg/call_a_variable.cm
+tests/neg/call_a_variable.cm:4:5: error[CALL_ERROR]: 'x' is a variable, not a function
+exit status 1
+
+> ./cminorcc --check tests/neg/call_before_declaration.cm
+tests/neg/call_before_declaration.cm:3:12: error[NAME_ERROR]: function 'later' is called before it is declared
+exit status 1
+
+> ./cminorcc --check tests/neg/compound_assignment.cm
+tests/neg/compound_assignment.cm:4:7: error[UNSUPPORTED_FEATURE]: '+=' is not supported in C Minor
+exit status 1
+
+> ./cminorcc --check tests/neg/conflicting_prototype.cm
+tests/neg/conflicting_prototype.cm:3:5: error[TYPE_ERROR]: 'f' does not match its earlier declaration at 2:5
+exit status 1
+
+> ./cminorcc --check tests/neg/continue_outside_loop.cm
+tests/neg/continue_outside_loop.cm:3:12: error[CONTROL_FLOW_ERROR]: 'continue' is only allowed inside a loop
+exit status 1
+
+> ./cminorcc --check tests/neg/crlf_position.cm
+tests/neg/crlf_position.cm:5:1: error[SYNTAX_ERROR]: expected ';' but found '}'
+exit status 1
+
+> ./cminorcc --check tests/neg/declaration_as_statement.cm
+tests/neg/declaration_as_statement.cm:3:12: error[SYNTAX_ERROR]: a declaration is not allowed here; put it inside { } (CM-SYN-004)
+exit status 1
+
+> ./cminorcc --check tests/neg/directive_after_comment.cm
+tests/neg/directive_after_comment.cm:2:12: error[UNSUPPORTED_PREPROCESSING_DIRECTIVE]: '#if' is a preprocessing directive; C Minor has no preprocessor
+exit status 1
+
+> ./cminorcc --check tests/neg/directive_after_spaces.cm
+tests/neg/directive_after_spaces.cm:3:5: error[UNSUPPORTED_PREPROCESSING_DIRECTIVE]: '#define' is a preprocessing directive; C Minor has no preprocessor
+exit status 1
+
+> ./cminorcc --check tests/neg/directive_digraph.cm
+tests/neg/directive_digraph.cm:2:1: error[UNSUPPORTED_PREPROCESSING_DIRECTIVE]: '%:define' is a preprocessing directive; C Minor has no preprocessor
+exit status 1
+
+> ./cminorcc --check tests/neg/directive_include.cm
+tests/neg/directive_include.cm:2:1: error[UNSUPPORTED_PREPROCESSING_DIRECTIVE]: '#include' is a preprocessing directive; C Minor has no preprocessor
+exit status 1
+
+> ./cminorcc --check tests/neg/do_while.cm
+tests/neg/do_while.cm:4:5: error[UNSUPPORTED_FEATURE]: 'do' is a C keyword that C Minor does not support
+exit status 1
+
+> ./cminorcc --check tests/neg/empty_parameter_list.cm
+tests/neg/empty_parameter_list.cm:2:10: error[SYNTAX_ERROR]: an empty parameter list must be written as '(void)' in C Minor
+exit status 1
+
+> ./cminorcc --check tests/neg/final_return_in_block.cm
+tests/neg/final_return_in_block.cm:5:1: error[RETURN_ERROR]: int function 'main' must end with 'return <expression>;'
+exit status 1
+
+> ./cminorcc --check tests/neg/float_literal.cm
+tests/neg/float_literal.cm:3:13: error[UNSUPPORTED_FEATURE]: floating-point literal '1.0' is not supported; C Minor only has decimal int literals
+exit status 1
+
+> ./cminorcc --check tests/neg/float_type.cm
+tests/neg/float_type.cm:3:5: error[UNSUPPORTED_FEATURE]: 'float' is a C keyword that C Minor does not support
+exit status 1
+
+> ./cminorcc --check tests/neg/for_variable_out_of_scope.cm
+tests/neg/for_variable_out_of_scope.cm:4:12: error[NAME_ERROR]: 'i' is not declared
+exit status 1
+
+> ./cminorcc --check tests/neg/function_as_value.cm
+tests/neg/function_as_value.cm:4:13: error[TYPE_ERROR]: function 'f' is used as a value; call it with ( )
+exit status 1
+
+> ./cminorcc --check tests/neg/function_defined_twice.cm
+tests/neg/function_defined_twice.cm:3:5: error[NAME_ERROR]: function 'f' is already defined at 2:5
+exit status 1
+
+> ./cminorcc --check tests/neg/global_variable.cm
+tests/neg/global_variable.cm:2:5: error[UNSUPPORTED_FEATURE]: global variable 'counter' is not supported; only functions can appear at file level
+exit status 1
+
+> ./cminorcc --check tests/neg/hash_mid_line.cm
+tests/neg/hash_mid_line.cm:3:15: error[LEXICAL_ERROR]: stray '#' in program
+exit status 1
+
+> ./cminorcc --check tests/neg/hex_literal.cm
+tests/neg/hex_literal.cm:3:13: error[UNSUPPORTED_FEATURE]: hexadecimal literal '0x10' is not supported; C Minor only has decimal int literals
+exit status 1
+
+> ./cminorcc --check tests/neg/increment.cm
+tests/neg/increment.cm:2:30: error[UNSUPPORTED_FEATURE]: '++' is not supported in C Minor
+exit status 1
+
+> ./cminorcc --check tests/neg/keyword_as_name.cm
+tests/neg/keyword_as_name.cm:3:9: error[SYNTAX_ERROR]: expected a variable name but found 'while'
+exit status 1
+
+> ./cminorcc --check tests/neg/leading_zero_literal.cm
+tests/neg/leading_zero_literal.cm:3:13: error[UNSUPPORTED_FEATURE]: leading-zero (octal) literal '012' is not supported; C Minor only has decimal int literals
+exit status 1
+
+> ./cminorcc --check tests/neg/line_splicing.cm
+tests/neg/line_splicing.cm:3:17: error[UNSUPPORTED_LINE_SPLICING]: backslash-newline line splicing is not supported in C Minor
+exit status 1
+
+> ./cminorcc --check tests/neg/literal_out_of_range.cm
+tests/neg/literal_out_of_range.cm:3:13: error[UNSUPPORTED_FEATURE]: integer literal 2147483648 is out of range (the largest is 2147483647)
+exit status 1
+
+> ./cminorcc --check tests/neg/missing_final_return.cm
+tests/neg/missing_final_return.cm:2:35: error[RETURN_ERROR]: int function 'main' must end with 'return <expression>;'
+exit status 1
+
+> ./cminorcc --check tests/neg/missing_main.cm
+tests/neg/missing_main.cm: error[NAME_ERROR]: the program has no 'int main(void)' function
+exit status 1
+
+> ./cminorcc --check tests/neg/missing_semicolon.cm
+tests/neg/missing_semicolon.cm:4:5: error[SYNTAX_ERROR]: expected ';' but found 'return'
+exit status 1
+
+> ./cminorcc --check tests/neg/non_ascii.cm
+tests/neg/non_ascii.cm:3:12: error[LEXICAL_ERROR]: non-ASCII characters are not allowed in C Minor source
+exit status 1
+
+> ./cminorcc --check tests/neg/parameter_redeclared.cm
+tests/neg/parameter_redeclared.cm:3:9: error[NAME_ERROR]: 'a' is already declared in this scope (at 2:11)
+exit status 1
+
+> ./cminorcc --check tests/neg/pointer.cm
+tests/neg/pointer.cm:3:9: error[UNSUPPORTED_FEATURE]: pointers are not supported in C Minor
+exit status 1
+
+> ./cminorcc --check tests/neg/prototype_duplicate_parameter.cm
+tests/neg/prototype_duplicate_parameter.cm:2:18: error[NAME_ERROR]: parameter 'a' is already declared (at 2:11)
+exit status 1
+
+> ./cminorcc --check tests/neg/redeclared_same_scope.cm
+tests/neg/redeclared_same_scope.cm:4:9: error[NAME_ERROR]: 'x' is already declared in this scope (at 3:9)
+exit status 1
+
+> ./cminorcc --check tests/neg/return_without_value.cm
+tests/neg/return_without_value.cm:2:18: error[RETURN_ERROR]: int function 'main' must return a value
+exit status 1
+
+> ./cminorcc --check tests/neg/string_literal.cm
+tests/neg/string_literal.cm:3:13: error[UNSUPPORTED_FEATURE]: string literals are not supported in C Minor
+exit status 1
+
+> ./cminorcc --check tests/neg/suffixed_literal.cm
+tests/neg/suffixed_literal.cm:3:13: error[UNSUPPORTED_FEATURE]: suffixed literal '4u' is not supported; C Minor only has decimal int literals
+exit status 1
+
+> ./cminorcc --check tests/neg/ternary.cm
+tests/neg/ternary.cm:3:15: error[UNSUPPORTED_FEATURE]: '?' is not supported in C Minor
+tests/neg/ternary.cm:3:19: error[UNSUPPORTED_FEATURE]: ':' is not supported in C Minor
+exit status 1
+
+> ./cminorcc --check tests/neg/too_many_parameters.cm
+tests/neg/too_many_parameters.cm:2:5: error[UNSUPPORTED_FEATURE]: 'f' has 7 parameters; C Minor allows at most 6
+exit status 1
+
+> ./cminorcc --check tests/neg/two_names_in_declaration.cm
+tests/neg/two_names_in_declaration.cm:3:10: error[SYNTAX_ERROR]: expected ';' but found ','
+exit status 1
+
+> ./cminorcc --check tests/neg/two_syntax_errors.cm
+tests/neg/two_syntax_errors.cm:4:16: error[SYNTAX_ERROR]: expected an expression but found ';'
+tests/neg/two_syntax_errors.cm:5:15: error[SYNTAX_ERROR]: expected ')' but found ';'
+exit status 1
+
+> ./cminorcc --check tests/neg/unclosed_brace.cm
+tests/neg/unclosed_brace.cm:5:1: error[SYNTAX_ERROR]: expected '}' but found end of file
+exit status 1
+
+> ./cminorcc --check tests/neg/undeclared_variable.cm
+tests/neg/undeclared_variable.cm:3:12: error[NAME_ERROR]: 'y' is not declared
+exit status 1
+
+> ./cminorcc --check tests/neg/undefined_function.cm
+tests/neg/undefined_function.cm:2:5: error[NAME_ERROR]: function 'f' is declared but never defined
+exit status 1
+
+> ./cminorcc --check tests/neg/unknown_character.cm
+tests/neg/unknown_character.cm:3:15: error[LEXICAL_ERROR]: unexpected character '@'
+exit status 1
+
+> ./cminorcc --check tests/neg/unterminated_char.cm
+tests/neg/unterminated_char.cm:3:13: error[LEXICAL_ERROR]: unterminated character literal
+exit status 1
+
+> ./cminorcc --check tests/neg/unterminated_comment.cm
+tests/neg/unterminated_comment.cm:3:11: error[LEXICAL_ERROR]: unterminated /* comment
+exit status 1
+
+> ./cminorcc --check tests/neg/used_before_declaration.cm
+tests/neg/used_before_declaration.cm:3:5: error[NAME_ERROR]: 'x' is not declared
+exit status 1
+
+> ./cminorcc --check tests/neg/void_parameter.cm
+tests/neg/void_parameter.cm:2:7: error[SYNTAX_ERROR]: 'void' can only be used alone, as '(void)'
+exit status 1
+
+> ./cminorcc --check tests/neg/void_result_used.cm
+tests/neg/void_result_used.cm:4:13: error[TYPE_ERROR]: the result of a void function cannot be used as a value
+exit status 1
+
+> ./cminorcc --check tests/neg/void_returns_value.cm
+tests/neg/void_returns_value.cm:2:16: error[RETURN_ERROR]: void function 'f' cannot return a value
+exit status 1
+
+> ./cminorcc --check tests/neg/void_variable.cm
+tests/neg/void_variable.cm:3:5: error[SYNTAX_ERROR]: expected an expression but found 'void'
+exit status 1
+
+> ./cminorcc --check tests/neg/wrong_argument_count.cm
+tests/neg/wrong_argument_count.cm:4:12: error[CALL_ERROR]: 'add' takes 2 argument(s) but 1 were given
+exit status 1
+
+> ./cminorcc --check tests/neg/wrong_main_signature.cm
+tests/neg/wrong_main_signature.cm:2:5: error[TYPE_ERROR]: main must be declared exactly as 'int main(void)'
+exit status 1
+

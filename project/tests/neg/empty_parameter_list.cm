@@ -1,0 +1,2 @@
+// expect: SYNTAX_ERROR 2:10
+int main() { return 0; }

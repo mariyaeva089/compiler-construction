@@ -1,0 +1,5 @@
+// expect: UNSUPPORTED_FEATURE 3:13
+int main(void) {
+    int x = 4u;
+    return 0;
+}

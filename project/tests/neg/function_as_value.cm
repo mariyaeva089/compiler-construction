@@ -1,0 +1,6 @@
+// expect: TYPE_ERROR 4:13
+int f(void) { return 1; }
+int main(void) {
+    int x = f;
+    return 0;
+}

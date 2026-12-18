@@ -1,0 +1,18 @@
+// Division truncates toward zero and a == (a/b)*b + a%b (CM-EXP-004).
+int main(void) {
+    int a = 17;
+    int b = 5;
+    if (a + b != 22) return 1;
+    if (a - b != 12) return 2;
+    if (a * b != 85) return 3;
+    if (a / b != 3) return 4;
+    if (a % b != 2) return 5;
+    if (-7 / 2 != -3) return 6;
+    if (-7 % 2 != -1) return 7;
+    if (7 / -2 != -3) return 8;
+    if (7 % -2 != 1) return 9;
+    if ((-7 / 2) * 2 + (-7 % 2) != -7) return 10;
+    if (-(-5) != 5) return 11;
+    if (+3 != 3) return 12;
+    return 0;
+}

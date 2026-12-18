@@ -1,0 +1,2 @@
+// expect: UNSUPPORTED_FEATURE 2:30
+int main(void) { int x = 2; x++; return 0; }

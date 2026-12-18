@@ -1,0 +1,5 @@
+// expect: RETURN_ERROR 5:1
+int main(void) {
+    { return 0; }
+    ;
+}
