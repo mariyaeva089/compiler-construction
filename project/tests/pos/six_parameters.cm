@@ -1,0 +1,13 @@
+int weigh(int a, int b, int c, int d, int e, int f) {
+    return a * 100000 + b * 10000 + c * 1000 + d * 100 + e * 10 + f;
+}
+
+int zero(void) {
+    return 0;
+}
+
+int main(void) {
+    if (weigh(1, 2, 3, 4, 5, 6) != 123456) return 1;
+    if (weigh(zero(), 0, 0, 0, 0, 9) != 9) return 2;
+    return zero();
+}

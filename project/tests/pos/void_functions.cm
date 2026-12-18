@@ -1,0 +1,22 @@
+void nothing(void) {
+}
+
+void early(int n) {
+    if (n > 0) return;
+    nothing();
+}
+
+// Never returns unless the early return inside the loop works.
+void wait_for(int stop) {
+    while (1) {
+        if (stop) return;
+    }
+}
+
+int main(void) {
+    nothing();
+    early(1);
+    early(0);
+    wait_for(1);
+    return 0;
+}

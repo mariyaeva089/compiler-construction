@@ -1,0 +1,29 @@
+int main(void) {
+    int total = 0;
+    int i = 100;
+    for (int i = 0; i < 5; i = i + 1)
+        total = total + i;
+    if (total != 10 || i != 100) return 1;    // the loop's i was a different variable
+
+    int n = 0;
+    for (;;) {
+        n = n + 1;
+        if (n == 4) break;
+    }
+    if (n != 4) return 2;
+
+    int k;
+    for (k = 10; k > 0; k = k - 3) { }
+    if (k != -2) return 3;
+
+    int evens = 0;
+    for (int j = 0; j < 10; j = j + 1) {
+        if (j % 2) continue;                   // continue still runs j = j + 1
+        evens = evens + 1;
+    }
+    if (evens != 5) return 4;
+
+    for (n = 0; n < 3;) n = n + 1;
+    if (n != 3) return 5;
+    return 0;
+}

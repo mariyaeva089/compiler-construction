@@ -1,0 +1,20 @@
+// The right side of && and || only runs when it decides the result (CM-EXP-005).
+int bump(int x) {
+    return x + 1;
+}
+
+int main(void) {
+    int calls = 0;
+    int r;
+    r = 0 && (calls = bump(calls));
+    if (r != 0 || calls != 0) return 1;
+    r = 1 || (calls = bump(calls));
+    if (r != 1 || calls != 0) return 2;
+    r = 1 && (calls = bump(calls));
+    if (r != 1 || calls != 1) return 3;
+    r = 0 || (calls = bump(calls));
+    if (r != 1 || calls != 2) return 4;
+    while (calls < 5 && (calls = calls + 1)) { }
+    if (calls != 5) return 5;
+    return 0;
+}
